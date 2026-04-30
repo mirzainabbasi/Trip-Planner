@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner - Trip Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <script defer src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+<nav>
+  <h2><i class="fa-solid fa-plane"></i> Trip Planner</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <button onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+</nav>
+
+<div class="main-layout">
+  <div class="planner-section">
+    <div class="app">
+      <div class="planner-header">
+        <h1>Your Adventures</h1>
+        <p>Plan, manage, and dream about your upcoming trips.</p>
+      </div>
+
+      <div class="form-card glass-panel">
+        <h3><i class="fa-solid fa-plus-circle"></i> <span id="formTitle">Add New Trip</span></h3>
+        <input type="hidden" id="editTripId" value="">
+
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" placeholder="E.g., Paris, Tokyo">
+        </div>
+
+        <div class="form-group">
+          <label>Trip Type</label>
+          <select id="tripType" onchange="handleTripType()">
+            <option value="future">Future Trip</option>
+            <option value="past">Past Trip</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate">
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="activities">Activities</label>
+          <textarea id="activities" placeholder="What are you planning to do?" rows="3"></textarea>
+        </div>
+        
+        <div id="map"></div>
+        <div class="map-search-box">
+          <input
+            type="text"
+            id="mapSearch"
+            placeholder="Search location..."
+            oninput="searchLocation()"
+          >
+          <div id="suggestions"></div>
+        </div>
+
+        <button onclick="saveTrip()" class="btn-primary" id="saveBtn">
+          <i class="fa-solid fa-check"></i> Save Trip
+        </button>
+
+        <button onclick="cancelEdit()" class="btn-secondary" id="cancelBtn" style="display: none;">
+          <i class="fa-solid fa-times"></i> Cancel
+        </button>
+      </div>
+
+      <div id="tripContainer" class="trip-grid"></div>
+    </div>
+  </div>
+
+  <div class="chat-section">
+    <div id="chatbot">
+      <div id="chat-header">
+        <span><i class="fa-solid fa-robot"></i> Travel Assistant</span>
+        <button type="button" onclick="resetChatPlanner()" title="Start a new trip chat" aria-label="Start a new trip chat">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+      <div id="chat-body"></div>
+      <input type="text" id="chat-input" placeholder="Ask a question, or type: plan trip to Skardu" onkeydown="handleChat(event)">
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

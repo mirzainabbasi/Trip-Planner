@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<script>
+function goHome() {
+  window.location.href = "/";
+}
+</script>
+<body class="login-bg">
+
+<nav>
+  <h2>Trip Planner</h2>
+</nav>
+
+<div class="login-container">
+ <div class="back-btn" onclick="goHome()">
+  <i class="fa-solid fa-arrow-left"></i>
+</div>
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <p style="margin-top:10px;">
+  Don't have an account? <a href="signup.html">Sign Up</a>
+</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
